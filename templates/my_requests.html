@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}My Requests | Research FSU Portal{% endblock %}
+
+{% block content %}
+<h2 class="section-title">My Requests</h2>
+
+{% if requests %}
+  <div class="card-list">
+    {% for req in requests %}
+      <article class="card{% if req.status == 'closed' %} card-closed{% endif %}">
+        <h3 class="card-title">{{ req.title }}{% if req.status == 'closed' %} <span class="badge">Closed</span>{% endif %}</h3>
+        <p class="card-excerpt">{{ req.description | truncate(200) }}</p>
+        <footer class="card-footer">
+          <span class="poster-date">{{ req.created_at | pretty_date }}</span>
+          <div class="owner-actions">
+            <a class="btn btn-ghost" href="{{ url_for('detail', req_id=req.id) }}">View</a>
+            {% include "_owner_actions.html" %}
+          </div>
+        </footer>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <p>You haven't posted any requests yet.</p>
+    <a class="btn" href="{{ url_for('post_request') }}">Post a request</a>
+  </div>
+{% endif %}
+{% endblock %}

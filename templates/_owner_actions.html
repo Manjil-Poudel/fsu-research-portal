@@ -1,0 +1,12 @@
+<div class="owner-actions">
+  <form method="post" action="{{ url_for('toggle_request', req_id=req.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="back" value="{{ request.path }}">
+    <button class="btn btn-ghost" type="submit">{{ 'Reopen' if req.status == 'closed' else 'Mark as Closed' }}</button>
+  </form>
+  <form method="post" action="{{ url_for('delete_request', req_id=req.id) }}"
+        onsubmit="return confirm('Delete this request permanently?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-danger" type="submit">Delete</button>
+  </form>
+</div>

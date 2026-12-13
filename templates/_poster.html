@@ -1,0 +1,13 @@
+<div class="poster">
+  {% if req.picture %}
+    <img class="avatar" src="{{ req.picture }}" alt="" referrerpolicy="no-referrer">
+  {% else %}
+    <span class="avatar"></span>
+  {% endif %}
+  <div class="poster-info">
+    <span class="poster-name">{{ req.name }}</span>
+    <span class="poster-roll">{{ req.roll_no }}</span>
+  </div>
+  <span class="divider"></span>
+  <span class="poster-date">{{ req.created_at | pretty_date }}</span>
+</div>

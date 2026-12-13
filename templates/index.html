@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="section-title">Latest Requests</h2>
+
+{% if requests %}
+  <div class="card-list">
+    {% for req in requests %}
+      <article class="card{% if req.status == 'closed' %} card-closed{% endif %}">
+        <h3 class="card-title">{{ req.title }}{% if req.status == 'closed' %} <span class="badge">Closed</span>{% endif %}</h3>
+        <p class="card-excerpt">{{ req.description | truncate(330) }}</p>
+        <footer class="card-footer">
+          {% include "_poster.html" %}
+          <a class="btn" href="{{ url_for('detail', req_id=req.id) }}">See Details</a>
+          {% if is_admin %}
+          <form method="post" action="{{ url_for('delete_request', req_id=req.id) }}"
+                onsubmit="return confirm('Delete this request permanently?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+          {% endif %}
+        </footer>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <p>No requests yet.</p>
+    <a class="btn" href="{{ url_for('post_request') }}">Post the first request</a>
+  </div>
+{% endif %}
+{% endblock %}

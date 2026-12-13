@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Post Request | Research FSU Portal{% endblock %}
+
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">&larr; Back to requests</a>
+
+<section class="form-card">
+  <h2 class="detail-title">Post a Request</h2>
+  <p class="muted">Describe what help you need. Other students can contact you by email.</p>
+
+  <form method="post" action="{{ url_for('post_request') }}" id="request-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" maxlength="120" required
+             placeholder="e.g. Simplified Data Processing on Large Clusters"
+             value="{{ form.title or '' }}">
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="10" minlength="20" required
+                placeholder="Explain the problem, what you need, and any deadline.">{{ form.description or '' }}</textarea>
+      <small class="muted"><span id="char-count">0</span> characters (min 20)</small>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" value="{{ current_user.name }}" readonly>
+      </div>
+      <div class="field">
+        <label for="roll_no">Roll number</label>
+        <input type="text" id="roll_no" name="roll_no" required placeholder="082bct044"
+               value="{{ form.roll_no or '' }}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" value="{{ current_user.email }}" readonly>
+      <small class="muted">Taken from your Google account. This is where people will contact you.</small>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancel</a>
+      <button class="btn" type="submit">Submit Request</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/form.js') }}"></script>
+{% endblock %}

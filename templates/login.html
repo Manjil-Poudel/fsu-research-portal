@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Research FSU Portal{% endblock %}
+
+{% block content %}
+<section class="form-card login-card">
+  <h2 class="detail-title">Login</h2>
+  <p class="muted">Sign in with your Google account to post a request.</p>
+  <a class="btn btn-google" href="{{ url_for('login_google') }}">Continue with Google</a>
+  {% if dev_mode %}
+    <p><a class="btn btn-ghost" href="{{ url_for('dev_login') }}">Dev login (preview only)</a></p>
+  {% endif %}
+</section>
+{% endblock %}

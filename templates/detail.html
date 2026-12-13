@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ req.title }} | Research FSU Portal{% endblock %}
+
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">&larr; Back to requests</a>
+
+<article class="detail">
+  <h2 class="detail-title">{{ req.title }}{% if req.status == 'closed' %} <span class="badge">Closed</span>{% endif %}</h2>
+
+  <div class="detail-body">
+    {% for para in req.description.split('\n\n') %}
+      <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+
+  <footer class="detail-footer">
+    {% include "_poster.html" %}
+    {% if is_owner %}
+      {% include "_owner_actions.html" %}
+    {% else %}
+      {% if req.status == 'closed' %}
+        <span class="muted">This request is closed.</span>
+      {% else %}
+        <a class="btn" href="mailto:{{ req.email }}?subject={{ ('Re: ' ~ req.title) | urlencode }}">Contact</a>
+      {% endif %}
+      {% if is_admin %}
+        <form method="post" action="{{ url_for('delete_request', req_id=req.id) }}"
+              onsubmit="return confirm('Delete this request permanently?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}
